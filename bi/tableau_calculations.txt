@@ -1,0 +1,22 @@
+Illustrative Tableau calculated fields (create each individually; unexecuted).
+Use bi_monthly_panel as the source. Percentage formats are fractions.
+
+Total Cost
+SUM([total_cost])
+
+Cost per Case
+IF SUM([cases]) = 0 THEN NULL ELSE SUM([total_cost]) / SUM([cases]) END
+
+Operating Margin
+IF SUM([revenue]) = 0 THEN NULL ELSE (SUM([revenue]) - SUM([total_cost])) / SUM([revenue]) END
+
+Overtime Share
+IF SUM([work_hours]) = 0 THEN NULL ELSE SUM([overtime_hours]) / SUM([work_hours]) END
+
+Procurement Excess Share
+IF SUM([items_purchased]) = 0 THEN NULL
+ELSE (SUM([items_purchased]) - SUM([items_used])) / SUM([items_purchased]) END
+
+Bed Utilization Proxy
+IF SUM([bed_day_capacity]) = 0 THEN NULL
+ELSE SUM([occupied_bed_days]) / SUM([bed_day_capacity]) END

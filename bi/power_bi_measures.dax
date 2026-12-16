@@ -1,0 +1,18 @@
+// Illustrative DAX measures; create each separately in Power BI Desktop.
+// Table name must be bi_monthly_panel. These definitions have not been run in Power BI.
+
+Total Cost = SUM('bi_monthly_panel'[total_cost])
+
+Total Revenue = SUM('bi_monthly_panel'[revenue])
+
+Total Cases = SUM('bi_monthly_panel'[cases])
+
+Cost per Case = DIVIDE([Total Cost], [Total Cases])
+
+Operating Margin % = DIVIDE([Total Revenue] - [Total Cost], [Total Revenue])
+
+Overtime Share = DIVIDE(SUM('bi_monthly_panel'[overtime_hours]), SUM('bi_monthly_panel'[work_hours]))
+
+Procurement Excess Share = DIVIDE(SUM('bi_monthly_panel'[items_purchased]) - SUM('bi_monthly_panel'[items_used]), SUM('bi_monthly_panel'[items_purchased]))
+
+Bed Utilization Proxy = DIVIDE(SUM('bi_monthly_panel'[occupied_bed_days]), SUM('bi_monthly_panel'[bed_day_capacity]))
